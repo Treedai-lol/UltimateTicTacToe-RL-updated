@@ -1,13 +1,5 @@
-'''
-# necessary for Marie
 import sys
-sys.path.append("C:\\Users\\Marie\\Organisation_Marie\\X\\3A\\INF 581 - Advanced machine learning\\Project\\UltimateTicTacToe-RL")
-'''
-
-# for Astrid
-import sys
-sys.path.append(r"C:\Users\user\Desktop\新增資料夾")
-
+sys.path.append("/home/treedai/Documents/code/github/UTTTRL")
 
 from envs.env_single_player import SinglePlayerEnv
 import pygame
@@ -18,7 +10,9 @@ from agents.agent_random import RandomAgent
 #from agents.agent_minimax_pruning import MinimaxPruningAgent
 from agents.agent_minimax_several_rewards import MinimaxPruningAgentSeveralRewards
 #from agents.agent_mcts import MCTSAgent
-from agents.agent_mymcts import MyAgent
+from agents.agent_mymcts import MyMCTS
+from agents.agent_mymctsept import MyEPT
+from agents.agent_myminimax import MyAgent
 import tqdm
 
 
@@ -29,13 +23,11 @@ agents1 = [
 ]
 
 agents2 = [
-    MyAgent()
+    MyAgent(2)
 ]
-
-display = True
-
+display = False
 if __name__ == '__main__':
-    N = 2
+    N = 30
     n = len(agents1)
     wins = [[0 for i in range(n)] for j in range(n)]
     equalities = [[0 for i in range(n)] for j in range(n)]

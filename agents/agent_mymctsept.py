@@ -2,7 +2,7 @@ from agents.agent import Agent
 from common.lib import Board
 from common.MCTSEPTn import mcts_search
 
-class MyAgent(Agent):
+class MyEPT(Agent):
 
     def __init__(self, player = 1):
         super().__init__(self)
@@ -21,7 +21,7 @@ class MyAgent(Agent):
         #print(env.pygame.board.currentPlayer)
         #print(temp)
         b = Board(temp)
-        move = mcts_search(b,2000,3)
+        move = mcts_search(b,4000,3)
         #b.PrintBoard()
         action = move.bit_length()-1
         return action

@@ -2,9 +2,8 @@ import cProfile
 import math
 import random
 from time import perf_counter
-from lib import Board,BoardInit
-from eval import Eval
-from bots import evaluate_board
+from common.lib import Board,BoardInit
+from common.bots import evaluate_board
 # For MCTS: 0 stands for not yet determined, 1 is o win, 2 is x win, 3 is draw
 # For the backpropogation, 0.5 is a draw and 1 is o win, 0 is x win
 
@@ -59,18 +58,14 @@ class MCTSNode():
     
     def rollout(self,d:int)->int: #uses random moves to finish the game, 1,2,3
         ev = evaluate_board(self.board,d)
-        if ev>1:
-            return 1.0
-        if ev<-1:
-            return 0.0
-        return (ev+1)/2
+        return Sigmoid(ev)
             
     def backpropagate(self, winner):
         self.visits += 1
         self.wins+=winner
         if self.parent:
             self.parent.backpropagate(winner)
-def mcts_search(root_board = BoardInit(), n=2000,d=3):
+def mcts_search(root_board = BoardInit(), n=2000,d=3,ex=0.4):
     if(root_board.player==1):
         p = 2
     if(root_board.player==2):
@@ -79,7 +74,7 @@ def mcts_search(root_board = BoardInit(), n=2000,d=3):
     for i in range(n):
         node = root
         while node.is_fully_expanded() and node.board.GameFinished()==0:
-            node = node.best_child()
+            node = node.best_child(c=ex)
 
         if not node.is_fully_expanded() and node.board.GameFinished()==0:
             node = node.expand()
@@ -116,9 +111,15 @@ def ChooseRolloutMove(moves:int,type=0)->int:
             weight.append(2)
     return random.choices(moves,weights=weight)[0]
 
+def Sigmoid(eval:int,k=1.5):
+    if eval<-10000:
+        return 0
+    exp = pow(math.e,k*-1*eval)
+    return 1/(1+exp)
+    
 def main():
     board = BoardInit()
-    print(mcts_search(board,1).bit_length()-1)
+    print(Sigmoid(-1))
     #cProfile.run('mcts_search()',None,'tottime')
 if __name__ == '__main__':
     t1 = perf_counter()

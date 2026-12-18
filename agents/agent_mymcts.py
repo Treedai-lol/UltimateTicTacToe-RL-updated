@@ -1,8 +1,8 @@
 from agents.agent import Agent
 from common.lib import Board
-from common.MCTS import mcts_search
+from common.MCTSn import mcts_search
 
-class MyAgent(Agent):
+class MyMCTS(Agent):
 
     def __init__(self, player = 1):
         super().__init__(self)
@@ -21,7 +21,7 @@ class MyAgent(Agent):
         #print(env.pygame.board.currentPlayer)
         #print(temp)
         b = Board(temp)
-        move = mcts_search(b,0.256)
+        move = mcts_search(b,4000)
         #b.PrintBoard()
         action = move.bit_length()-1
         return action

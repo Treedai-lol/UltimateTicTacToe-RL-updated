@@ -1,8 +1,5 @@
-from eval import Eval
-import lib
-from lib import Board
-from lib import BoardInit
-import utils
+from common.eval import Eval
+from common.lib import Board,BoardInit
 from time import perf_counter
 import random
 INF = 1000000
@@ -77,6 +74,12 @@ def minimax_move(board:Board, depth:int, alpha:int=-INF, beta:int=INF):
 
     return best_move
 
+def evaluate_board(board: Board, depth: int, alpha: int = -INF, beta: int = INF) -> int:
+    if board.player==1:
+        color = 1
+    else:
+        color = -1
+    return color*minimax(board, depth, alpha, beta, color)
 
 def main():
     b = BoardInit(3)

@@ -2,7 +2,8 @@ import cProfile
 import math
 import random
 from time import perf_counter
-from common.lib import Board,BoardInit
+from common.lib import Board
+from common.lib import BoardInit
 # For MCTS: 0 stands for not yet determined, 1 is o win, 2 is x win, 3 is draw
 # For the backpropogation, 0.5 is a draw and 1 is o win, 0 is x win
 
@@ -40,7 +41,7 @@ class MCTSNode():
         self.children.append(child)
         return child
     
-    def best_child(self, c=1.4):
+    def best_child(self, c=0.5):
         for child in self.children:
             if child.visits == 0:
                 return child
@@ -74,18 +75,16 @@ class MCTSNode():
         self.wins+=winner
         if self.parent:
             self.parent.backpropagate(winner)
-def mcts_search(root_board = BoardInit(), time=0.5):
-    t1 = perf_counter()
-    t2 = perf_counter()
+def mcts_search(root_board = BoardInit(),n=2000,ex=0.5,d=3):
     if(root_board.player==1):
         p = 2
     if(root_board.player==2):
         p = 1
     root = MCTSNode(root_board,player=p)
-    while (t2-t1)<time:
+    for i in range(n):
         node = root
         while node.is_fully_expanded() and node.board.GameFinished()==0:
-            node = node.best_child()
+            node = node.best_child(c=ex)
 
         if not node.is_fully_expanded() and node.board.GameFinished()==0:
             node = node.expand()
@@ -101,7 +100,6 @@ def mcts_search(root_board = BoardInit(), time=0.5):
             winner = node.rollout()
         
         node.backpropagate(winner)
-        t2 = perf_counter()
     best = max(root.children, key=lambda c: c.visits)
     #root.getinfo()
     #print(root.visits)
